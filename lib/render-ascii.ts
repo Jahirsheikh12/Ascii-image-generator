@@ -107,6 +107,8 @@ export function renderAsciiToCanvas(
 
   ctx.font = `${settings.fontSize}px "${settings.fontFamily}", monospace`
   ctx.textBaseline = "top"
+  // No ligatures: "==" and "++" must stay two characters on the grid
+  ctx.textRendering = "optimizeSpeed"
 
   // Shadow / glow
   ctx.shadowColor = "transparent"
@@ -218,6 +220,19 @@ export function renderAsciiToCanvas(
   }
 
   return { width: Math.ceil(totalW), height: Math.ceil(totalH), scale: dpr }
+}
+
+/** Uncovers a freshly drawn canvas from the top in steps, like a page printing. */
+export function printReveal(canvas: HTMLCanvasElement) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  canvas.animate(
+    // Negative insets leave room for the sheet's drop shadow
+    [
+      { clipPath: "inset(-60px -60px 100% -60px)" },
+      { clipPath: "inset(-60px -60px -60px -60px)" },
+    ],
+    { duration: 650, easing: "steps(26, end)" }
+  )
 }
 
 // === FRAME HELPERS ===
@@ -426,7 +441,7 @@ export function generateSVG(
   const textEls = lines
     .map((line, i) => {
       const y = settings.padding + (i + 1) * lineHeightPx
-      return `  <text x="${settings.padding}" y="${y}" fill="${escapeXml(settings.foregroundColor)}" font-family="${escapeXml(`'${settings.fontFamily}', monospace`)}" font-size="${settings.fontSize}" xml:space="preserve">${colors?.[i] ? coloredLine(line, colors[i]) : escapeXml(line)}</text>`
+      return `  <text x="${settings.padding}" y="${y}" fill="${escapeXml(settings.foregroundColor)}" font-family="${escapeXml(`'${settings.fontFamily}', monospace`)}" font-size="${settings.fontSize}" xml:space="preserve" style="font-variant-ligatures:none">${colors?.[i] ? coloredLine(line, colors[i]) : escapeXml(line)}</text>`
     })
     .join("\n")
 

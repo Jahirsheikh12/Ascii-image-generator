@@ -143,7 +143,7 @@ components:
 
 **Creative North Star: "The Clean Printout"**
 
-Fanfold is a line printer for ASCII art, shown on clean paper. The printed output is the only texture in the system. Surfaces are plain cool paper in light mode and carbon in dark. The printer's character lives in four places: the wide, form-printed headings; form-green mono annotations (the studio's line numbers and readouts, the landing's step numbers and file name); the stepped row-by-row print reveal; and thin perforated tear lines between landing sections. Ink is a near-black foreground with a green cast. Form furniture (line numbers, step numbers, counts, sizes, file names) is printed in form green, the colour of a pre-printed form.
+Fanfold is a line printer for ASCII art, shown on clean paper. The printed output is the only texture in the system. Surfaces are plain cool paper in light mode and carbon in dark. The printer's character lives in four places: the wide, form-printed headings; form-green mono annotations (the studio's line numbers and readouts, the landing's step numbers and file name); a line printer that feeds sheets out row by row; and thin perforated tear lines between landing sections. Ink is a near-black foreground with a green cast. Form furniture (line numbers, step numbers, counts, sizes, file names) is printed in form green, the colour of a pre-printed form.
 
 The look is quiet and premium. The landing page is distilled to a few sections on one measure, with generous spacing, one heavy anchor, hairline rulings, and a single soft shadow under the sheets that hold a print. Each landing section makes one point; full control lives in the studio. The studio is an operator console on the same paper. The text editor carries a line-number gutter on a 20px rhythm, the preview sits in a slightly darker printer housing, and settings sit on card stock. Dark mode is the machine room after hours: sage form ink on carbon.
 
@@ -155,7 +155,8 @@ The world rejects the neon terminal (green-on-black glow, glowing edges) and the
 - Wide (125% width) Archivo for headings, bold at 700, with only the page h1 at 800; JetBrains Mono for anything printed.
 - One landing measure (72rem); thin, unlabelled dashed perforations between sections.
 - Soft 8px corners on every button and button-like control; square corners on sheets and cards; near-square hairline corners on text inputs.
-- Motion is a stepped carriage advance: output appears row by row, never fades in.
+- Motion is a line printer at work: output feeds or prints in steps, never fades in.
+- Vector illustrations share the wordmark's hand: 1.5px form-green strokes, mint, card and housing fills.
 
 ## Colors
 
@@ -172,7 +173,7 @@ One green family: hue 145 to 155 runs through paper, ink, form and accent, with 
 ### Neutral
 - **Cool Paper** (paper): the page, the sticky header and the footer.
 - **Foreground Ink** (ink): all body text and printed ASCII output, and the 1px top rules (at 80%) over the step list and the format row.
-- **Card Stock** (card-paper): sheets that hold a print (the hero printout card, the studio empty state and drop overlay), the studio header and the settings panel.
+- **Card Stock** (card-paper): sheets that hold a print (the printer's sheet, the folded sheet, the studio empty state and drop overlay), the studio header and the settings panel.
 - **Muted Ink** (muted-foreground): supporting copy, nav links, field labels.
 - **Ruling** (border) and **Field Edge** (input): hairline dividers and ring outlines (border); control strokes, dashed gutter edges and the scrollbar thumb (input).
 - **Printer Housing** (housing): the studio preview stage, the finish-picker panel, image thumbnails.
@@ -210,13 +211,14 @@ One green family: hue 145 to 155 runs through paper, ink, form and accent, with 
 The landing page is plain paper with one measure. A full-bleed sticky header (64px, 1px ruling under it) and every section share a centred container 72rem wide (`max-w-6xl`) with 20px gutters, rising to 32px from sm, so everything aligns to one left edge. Sections have vertical padding of 80px, rising to 112px at lg, and are separated by thin, unlabelled dashed perforations set inside the same measure. The footer sits under a 1px ruling.
 
 Landing sequence:
-- **Hero:** a left-aligned display h1 (max 13ch). The lead paragraph and the action pair stack directly under it on the same left edge. Then the printout card runs the full measure.
-- **Three steps:** an ordered list, three columns from sm.
-- **Try a finish:** heading and copy (4 of 12 columns) above the preset swatches, with the canvas panel on the right (8 columns, spanning both rows). On phones the order is heading, canvas, swatches.
-- **Take it anywhere:** heading and sentence (5 columns) beside a row of four formats and the privacy line (7 columns).
-- **Close:** the muted FANFOLD banner (from sm), the closing heading and one primary action.
+- **Hero:** copy on the left (5 of 12 columns): the display h1 on three set lines, the lead and the action pair. The Fanfold printer stands on the right (7 columns). The section fills the first screen from lg; below that the printer follows the copy.
+- **Three steps:** an ordered list, three columns from sm, one vector scene per step.
+- **Try a finish:** heading and copy (4 of 12 columns) above the preset swatches and a Columns slider, with the canvas panel on the right (8 columns, spanning both rows). On phones the order is heading, canvas, controls.
+- **Take it anywhere:** heading and sentence (5 columns) beside a row of four illustrated formats and the privacy line (7 columns).
+- **Close:** the closing heading and one primary action (5 columns) beside the folded sheet (7 columns).
+- **Footer:** the muted FANFOLD banner across the measure, then the wordmark and the Studio link.
 
-Banner lettering is five rows tall, each letter set in itself, in form ink at 60%. It appears in the landing close (hidden below sm) and on the 404 page ("404"). The 404 page uses a 1360px container with the same gutters under a non-sticky header (wordmark and theme toggle), with a headline-size h1, a lead line, a primary and outline action pair and an "End of job." footer.
+Banner lettering is five rows tall, each letter set in itself, in form ink at 60%. It appears in the landing footer and, at full strength, on the 404 page's sheet ("404"). The 404 page uses the same 72rem measure under a non-sticky header (wordmark and theme toggle): a headline-size h1, a lead line and an action pair on the left, the jammed printer on the right, and an "End of job." footer.
 
 The studio is a full-height console: a 48px header, then three panes (text at 28%, preview, settings at 300px) with resizable dividers that turn primary on hover. On mobile it switches to tabs (Text, Preview, Style). Toolbars are 44px tall. Controls are 32px tall.
 
@@ -225,8 +227,7 @@ The studio is a full-height console: a 48px header, then three panes (text at 28
 The system is flat and tonal (paper, card, housing). It adds one soft, downward shadow only where a sheet holding a print rests above the page or stage. There is no glow and no coloured shadow. The shadow colour is a tokenised green-black, heavier in dark mode.
 
 ### Shadow Vocabulary
-- **Sheet lift** (`box-shadow: 0 1px 0 var(--border), 0 32px 64px -40px var(--shadow)`): the hero printout card.
-- **Drop sheet** (`box-shadow: 0 24px 60px -30px var(--shadow)`): the studio drop overlay card.
+- **Drop sheet** (`box-shadow: 0 24px 60px -30px var(--shadow)`): the sheet in the printer and the studio drop overlay card.
 - **Print on stage** (`filter: drop-shadow(0 18px 28px var(--shadow))`): a rendered canvas in a housing (studio preview, landing finish picker).
 - **Empty sheet** (`box-shadow: 0 18px 28px var(--shadow)`): the blank "Nothing to print yet" sheet on the studio stage.
 - **Header and footer rule** (`box-shadow: 0 1px 0 var(--border)`, and `0 -1px 0` above the landing footer): 1px rules, not depth.
@@ -245,7 +246,7 @@ Soft form-press buttons: flat fills, 8px corners, no lift.
 - **Shape:** 8px corners (6px on the extra-small sizes).
 - **Pairing:** where two actions sit together, the primary is paired with an outline secondary. On the landing hero, "Choose a photo" is primary and "Open in studio" is outline. On the 404 page, "Open the studio" is primary and "Back to home" is outline.
 - **Primary:** form-press green fill with paper text, 32px tall with 10px padding at 0.75rem medium. The large size is 40px tall with 16px padding at 0.875rem. A trailing arrow icon marks forward navigation.
-- **Hover / Focus:** the fill drops to 88% (80% when pressed). Focus shows a 2px ring-colour outline with a 2px offset.
+- **Hover / Focus:** the fill drops to 88% (80% when pressed). A press sinks the button 1px and scales it to 0.98; a trailing arrow moves 3px on hover. Focus shows a 2px ring-colour outline with a 2px offset.
 - **Outline:** paper fill with a ruling stroke, filling muted on hover. Used for the secondary action and the empty-state actions.
 - **Ghost:** no fill until hover (muted). Used for toolbar icons, the theme toggle (28px, 8px corners) and Reset style.
 
@@ -257,8 +258,8 @@ Soft form-press buttons: flat fills, 8px corners, no lift.
 - **Corner Style:** square.
 - **Background:** card stock for print sheets, housing for render panels.
 - **Shadow Strategy:** only the sheet lifts in Elevation.
-- **Border:** a 1px ruling ring. The hero sheet ring shifts toward primary (40%) on hover, and becomes a 2px primary ring while a file is dragged over it.
-- **Internal Padding:** 24px, rising to 48px from sm, on the hero card. 24 to 48px around the finish canvas.
+- **Border:** a 1px ruling ring. The hero sheet ring turns primary (50%) on hover, and becomes a 2px primary ring while a file is dragged over it.
+- **Internal Padding:** 28px, rising to 36px from sm, on the hero sheet. 24 to 48px around the finish canvas.
 
 ### Inputs / Fields
 - **Style:** 32px tall, hairline corners, field-edge stroke, paper fill, mono 0.75rem text (hex values in uppercase).
@@ -279,32 +280,45 @@ Labelled rows used across the studio settings, so each control reads the same ev
 - **Preset swatches:** a grid of 36px tiles: five columns in the studio. On the landing page: four columns on phones, six from sm where the panel spans the full width (11 presets as 6 + 5), and four again from lg where it sits in a narrow column, so every name fits. Each shows "#@" in the preset's own ink on its own paper, with a stripe for gradient ink. The tile has a 1px ruling ring, 2px ring colour on hover and 2px primary when active, with an 11px name below.
 
 ### Navigation
-The landing header is full-bleed and sticky, 64px tall on paper, with a 1px ruling under it. It holds the wordmark, then muted 0.875rem text links that turn ink on hover (How it works, Finishes, Export; hidden below md), the theme toggle, and a primary "Open studio" button. The landing footer is just the wordmark and a muted Studio link. The studio header is 48px on card stock with a ruling underneath: wordmark, a 1px divider, the current file name in muted ink, then ghost actions including a Commands button with a kbd hint. Studio mobile uses bottom tabs. Tabs elsewhere use a square muted track; the line variant has a 2px primary underline.
+The landing header is full-bleed and sticky, 64px tall on paper, with a 1px ruling under it. It holds the wordmark, then muted 0.875rem text links that turn ink and draw a 1px underline on hover (How it works, Finishes, Export; hidden below md), the theme toggle, and a primary "Open studio" button. The landing footer holds the FANFOLD banner, the wordmark and a muted Studio link. The studio header is 48px on card stock with a ruling underneath: wordmark, a 1px divider, the current file name in muted ink, then ghost actions including a Commands button with a kbd hint. Studio mobile uses bottom tabs. Tabs elsewhere use a square muted track; the line variant has a 2px primary underline.
 
-### Printout Sheet (signature)
-The hero's drop target: a square card-stock card running the full measure, with a 1px ruling ring (40% primary on hover, a 2px primary ring while a file is dragged over it) and the sheet-lift shadow. The print is centred and set in mono at a size computed from the column count, capped at 16px. The hero sample prints at 48 columns on phones and 76 on desktop. A footer row under a 70% ruling shows the file name in form-green mono on the left and a muted hint on the right ("Drop, paste or click to print your own", or "Tap to print your own" on touch). Dragging shows a "Release to print" overlay in title type. The hero has no line numbers and no controls; columns, charset and invert live in the studio.
+### The Printer (signature)
+`components/printer.tsx`. A front view of a line printer: knurled platen knobs, an ink-black output lip, a print head on a rail over a ten-column ruler, and a control panel with a status light, a row counter, the file name and a Reprint button. The sheet rises from behind the lip, so the first row of the picture comes out first. The print is set in mono at a size computed to fit any photo to the sheet by width or height, so the page never shifts. The sample prints at 48 columns on phones and 76 on desktop. The whole sheet is the button that opens the file picker; dragging a file shows "Release to print". A new photo tears the old sheet off and feeds the next. The same photo then prints in the finish picker and on the closing sheet.
+
+On the 404 page the same machine jams: the sheet sticks at an angle over crumpled folds and the light turns fault red.
+
+### Folded Sheet
+The landing close: four hinged panels of fanfold paper in real CSS 3D, carrying the page's current picture. Scrolling opens it from flat (native `view()` timeline). Where that is unsupported, or under reduced motion, it stands open.
 
 The studio editor is the other printed surface: a textarea on a 20px line rhythm with a scroll-synced form-green line-number gutter, divided off by a dashed edge.
 
 ### Step List
-An ordered list of three. Each item has a 1px foreground rule (80%) above it, a form-green mono number (01, 02, 03), a title-size heading and one muted sentence (max 34ch).
+An ordered list of three. Each item has a 1px foreground rule (80%) above it, a form-green mono number (01, 02, 03), a vector scene, a title-size heading and one muted sentence (max 34ch).
 
 ### Format Row
-Four formats in a row (two columns on phones) under a 1px foreground rule (80%). Each cell has a title-size name over a 0.875rem muted note, with rulings between rows. A single privacy line follows, with a form-green shield icon and a foreground lead-in sentence.
+Four formats in a row (two columns on phones) under a 1px foreground rule (80%). Each cell has a small illustration of what the format is good at (kept pixels, a quality slider, a smaller box, a drawn curve), a title-size name over a 0.875rem muted note, with rulings between rows. A single privacy line follows, with a form-green shield icon and a foreground lead-in sentence.
 
 ### Finish Picker
-The landing "Try a finish" section runs the real export engine on one live canvas. The canvas sits in the printer housing panel with a 1px ruling ring and the print-on-stage shadow. The heading, copy and the 11 preset swatches sit on the left. There are no other controls and no readout. It opens on the Classic preset (light ink on deep navy) with no effects. Fanfold is one swatch away.
+The landing "Try a finish" section runs the real export engine on one live canvas. The canvas sits in the printer housing panel with a 1px ruling ring and the print-on-stage shadow. The heading, copy, the 11 preset swatches and a Columns slider (12 to 160) sit on the left. The picture starts at 12 columns and sharpens to 88 the first time the panel is on screen. Picking a preset prints the new finish over the old one, top to bottom. It opens on the Classic preset (light ink on deep navy) with no effects. Fanfold is one swatch away.
 
 ### Studio Stage
 - **Zoom:** in fit mode the preview scales to fit the stage, up to 2×. A form-green mono readout in the toolbar shows "Fit · N%" or "100%".
-- **Empty state:** with no text, the stage shows a blank card-stock sheet: "Nothing to print yet" in title type, a muted line, and small outline actions (Type, Templates, Photo).
-- **Drop overlay:** a card-stock sheet with a 2px primary ring, a primary image icon and "Release to print".
+- **Empty state:** with no text, the stage shows a blank card-stock sheet with a small printer drawing: "Nothing to print yet" in title type, a muted line, and small outline actions (Type, Templates, Photo).
+- **Drop overlay:** a card-stock sheet with a 2px primary ring, the Drop scene and "Release to print".
 - **Templates:** a native disclosure with a muted 0.75rem summary and a caret that rotates when it opens.
 - **Export sizes:** a plain mono list divided by rulings inside a 1px ring.
 - **Reset style:** a full-width ghost button at the foot of the settings. Its toast offers Undo.
 
-### Print Reveal (signature motion)
-New output is uncovered top to bottom by a clip-path wipe that advances in `steps(rows)`, one step per printed row. It runs on the hero printout at about 0.06s per row, at most 1.8s, and replays whenever the source or theme changes. When reduced motion is requested, the reveal is skipped entirely.
+### Motion
+All keyframes live in `app/motion.css`; there is no motion library.
+- **Printer feed:** the sheet, head, knobs, status and row counter share one clock (`--rows`, `--print-duration`: about 0.08s per row, 0.9 to 2.6s), in `steps(rows)`.
+- **Print reveal:** a canvas is uncovered top to bottom in 26 steps over 0.65s (`printReveal`). Used when a landing finish changes and when whole new art arrives in the studio (template, photo, file). Typing and sliders redraw in place.
+- **Hero entrance:** once on load, the h1 lines rise out of masks, then the lead and buttons settle.
+- **Scenes:** the step and format illustrations play once when on screen, in turn, and replay under the pointer (`InView`, `data-replay`). Each keyframe starts and ends on the finished picture.
+- **Theme switch:** the new theme prints down over the old page (View Transitions, where supported).
+- **Studio feedback:** a successful export or copy swaps the button's icon for a check for 1.6s. The phone and tablet tab bar slides to the active tab.
+- **Easing:** `--settle`, cubic-bezier(0.22, 1, 0.36, 1), for anything that lands; `steps()` for anything printed.
+- **Reduced motion:** everything shows its finished state at once.
 
 ## Do's and Don'ts
 
@@ -315,7 +329,7 @@ New output is uncovered top to bottom by a clip-path wipe that advances in `step
 - **Do** keep the editor line-number gutter on the same line height as its text.
 - **Do** give every button and button-like control 8px corners (6px when extra small), and keep sheets and cards square (0px).
 - **Do** show real rendered output from the engine on every surface. Never show a picture of ASCII.
-- **Do** reveal new output with the stepped, row-by-row print reveal, and drop it under reduced motion.
+- **Do** reveal new output with the printer feed or the stepped print reveal, and drop both under reduced motion.
 - **Do** keep both modes: cool paper in light, sage form ink on carbon in dark.
 
 ### Don't:
@@ -325,4 +339,5 @@ New output is uncovered top to bottom by a clip-path wipe that advances in `step
 - **Don't** use gradients as decoration. The perforation and the transparency checkerboard are the only interface patterns.
 - **Don't** give buttons, chips or panels a shadow. Shadows belong to sheets holding a print.
 - **Don't** set any heading other than the page h1 at 800, or use the wide display cut for body, labels or controls.
-- **Don't** fade or slide output in. The printer advances in steps.
+- **Don't** fade output in. The printer advances in steps.
+- **Don't** loop an animation forever, or hide content until an animation runs.

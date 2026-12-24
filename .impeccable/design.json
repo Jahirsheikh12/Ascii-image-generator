@@ -373,7 +373,7 @@
       {
         "name": "sheet-lift",
         "value": "0 1px 0 var(--border), 0 32px 64px -40px var(--shadow)",
-        "purpose": "Hero printout card."
+        "purpose": "Retired with the hero printout card; the printer sheet uses the drop-sheet shadow."
       },
       {
         "name": "drop-sheet",
@@ -400,7 +400,7 @@
       {
         "name": "print-feed",
         "value": "clip-path inset(0 0 100% 0) to inset(0); steps(var(--print-rows), end); min(1.8s, rows * 0.06s)",
-        "purpose": "Signature row-by-row print reveal on the hero printout; replays on source or theme change; disabled under reduced motion."
+        "purpose": "Printer feed on the hero and 404 (sheet rises in steps, one per row) and a stepped top-to-bottom reveal on canvases when a finish or whole new art arrives; disabled under reduced motion. Keyframes live in app/motion.css."
       },
       {
         "name": "state-transition",
@@ -503,7 +503,7 @@
     {
       "name": "Printout Sheet",
       "kind": "custom",
-      "description": "Signature hero drop target: square card-stock card, 1px ring, soft lift, centred mono print capped at 16px, stepped print reveal, footer row with file name and hint.",
+      "description": "Signature hero drop target: a vector line printer (components/printer.tsx) whose card-stock sheet feeds out row by row, with a moving print head, turning knobs, a status and row readout, the file name and Reprint.",
       "html": "<figure class=\"ds-sheet\" tabindex=\"0\" role=\"button\" aria-label=\"Choose a photo to print\"><div class=\"ds-print\"><pre>      .:-=+*#%@@%#*+=-:.\n   .-+#@@@@@@@@@@@@@@#+-.\n  :*@@@@@@@@@@@@@@@@@@@@*:\n   .-+#@@@@@@@@@@@@@@#+-.\n      .:-=+*#%@@%#*+=-:.</pre></div><figcaption class=\"ds-foot\"><span class=\"ds-file\">planet.png (sample)</span><span>Drop, paste or click to print your own</span></figcaption></figure>",
       "css": ".ds-sheet{margin:0;width:520px;--pad:48px;background:var(--card);border-radius:0;box-shadow:0 0 0 1px var(--border),0 32px 64px -40px var(--shadow);cursor:pointer;transition:box-shadow .15s}.ds-sheet:hover{box-shadow:0 0 0 1px color-mix(in oklch,var(--primary) 40%,transparent),0 32px 64px -40px var(--shadow)}.ds-sheet:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-print{display:grid;place-items:center;padding:calc(var(--pad)*1.25) var(--pad)}.ds-print pre{margin:0;font-family:var(--font-mono),monospace;font-size:14px;line-height:1.2;color:var(--foreground);animation:ds-feed .3s steps(5,end) both}.ds-foot{display:flex;justify-content:space-between;gap:16px;padding:14px var(--pad);border-top:1px solid color-mix(in oklch,var(--border) 70%,transparent);font-family:var(--font-archivo),sans-serif;font-size:14px;color:var(--muted-foreground)}.ds-file{font-family:var(--font-mono),monospace;font-size:12px;color:var(--form)}@keyframes ds-feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-print pre{animation:none}}"
     },
@@ -567,7 +567,7 @@
       "Do keep the editor line-number gutter on the same line height as its text.",
       "Do give every button and button-like control 8px corners (6px when extra small), and keep sheets and cards square.",
       "Do show real rendered output from the engine on every surface. Never show a picture of ASCII.",
-      "Do reveal new output with the stepped, row-by-row print reveal, and drop it under reduced motion.",
+      "Do reveal new output with the stepped, row-by-row feed or print reveal, and drop both under reduced motion.",
       "Do keep both modes: cool paper in light, sage form ink on carbon in dark."
     ],
     "donts": [
