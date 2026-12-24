@@ -1,23 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 import "./motion.css";
-import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
-  axes: ["wdth"],
-});
-
 export const metadata: Metadata = {
+  // Share images need a full URL. Vercel fills it in; elsewhere set SITE_URL.
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+  openGraph: { type: "website", siteName: "Fanfold" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: "Fanfold · Print any photo as ASCII art",
     template: "%s · Fanfold",
@@ -52,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(jetbrainsMono.variable, archivo.variable)}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <body className="antialiased">

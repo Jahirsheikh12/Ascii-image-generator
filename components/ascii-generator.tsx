@@ -736,7 +736,7 @@ export default function AsciiGenerator() {
         >
           <ArrowClockwiseIcon className="size-4" />
         </TooltipButton>
-        <Separator orientation="vertical" className="mx-1.5 h-4" />
+        <Separator orientation="vertical" className="mx-1.5 my-auto h-4" />
         <TooltipButton label="Copy text" onClick={copyText}>
           <DoneIcon done={done === "text"} icon={CopyIcon} />
         </TooltipButton>

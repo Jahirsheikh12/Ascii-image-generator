@@ -1,0 +1,1 @@
+Print any photo as ASCII art. A line printer feeding out a ringed planet made of characters.
