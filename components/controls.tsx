@@ -152,7 +152,7 @@ export function Segmented<T extends string | number>({
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
             className={cn(
-              "h-8 truncate rounded-[8px] border px-1 text-xs font-medium transition-colors pointer-coarse:h-10",
+              "h-8 truncate rounded-[8px] border px-1 text-xs font-medium transition-[color,background-color,border-color,scale] active:scale-[0.97] pointer-coarse:h-10",
               value === o.value
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-input bg-background text-muted-foreground hover:border-primary hover:text-foreground"
@@ -235,7 +235,7 @@ export function PresetSwatches({
         >
           <span
             className={cn(
-              "grid h-9 place-items-center rounded-[8px] font-mono text-xs font-bold ring-1 ring-border transition-shadow group-hover:ring-2 group-hover:ring-ring",
+              "grid h-9 place-items-center rounded-[8px] font-mono text-xs font-bold ring-1 ring-border transition-[box-shadow,scale] duration-150 group-hover:ring-2 group-hover:ring-ring group-active:scale-95",
               isActive(t) && "ring-2 ring-primary"
             )}
             style={{

@@ -55,4 +55,6 @@ Name: Fanfold. Visual world: Greenbar Printout (line-printer output on green-bar
 
 On 2026-10-26 the user asked for a cleaner, more premium look: no green-bar stripes anywhere (landing, 404 and studio), no sprocket-hole margins, no desk border and no PAGE labels. Thin perforated tear lines between landing sections stay. The printer character now lives in the type, motion, line numbers and tear lines.
 
+On 2026-12-25 the user asked for motion, animated components and vector illustration on every public page. The answer is a drawn line printer and scenes in the wordmark's line style; the clean, stripe-free paper stays.
+
 The user rejected these looks, even if polished: hacker/Matrix cliché (neon green on black, glowing terminal edges), generic SaaS (purple gradients, glass cards, centered hero plus three feature boxes), toy-like/childish, and cold corporate.

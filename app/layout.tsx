@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+import "./motion.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -38,8 +39,8 @@ const DIRECTION_CONTRACT = `<!--
 THESIS: Fanfold is a line printer for ASCII art, shown on clean paper: the print itself is the only texture. It refuses the neon terminal and the SaaS hero with three cards.
 OWN-WORLD: Plain cool paper (carbon in dark), ink type, form-green line numbers and readouts, thin perforated tear lines between sections. Archivo expanded for headings, JetBrains Mono for output. Square corners; no stripes, no gradients as decoration, no glow.
 STORY: The visitor drops a photo, watches it print line by line, then opens the studio to tune, style and export.
-FIRST VIEWPORT: A large left-aligned h1, one line of copy and two actions (choose a photo, open in studio), then a wide clean printout card below that is the drop target. The FANFOLD banner closes the page instead.
-FORM: Greenbar Printout (my pick, grounded list 1 of 7), seed ee87715f; refined 2026-10-26 at user request: stripes and sprocket margins removed. Signature: line-by-line print reveal. Motion: stepped carriage advance.
+FIRST VIEWPORT: A large left-aligned h1, one line of copy and two actions (choose a photo, open in studio), beside a vector line printer that feeds out the real print and is the drop target. The FANFOLD banner prints across the footer instead.
+FORM: Greenbar Printout (my pick, grounded list 1 of 7), seed ee87715f; refined 2026-10-26 at user request: stripes and sprocket margins removed. Signature: the printer feeding a sheet row by row. Motion: stepped carriage advance; fanfold paper unfolds at the close.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 

@@ -8,7 +8,7 @@ function FanfoldGlyph({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={cn("size-5", className)}
+      className={cn("glyph size-5", className)}
     >
       <path d="M4 3h16l-3 6H7z" className="fill-bar stroke-form" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M7 9h10l3 6H4z" className="fill-background stroke-form" strokeWidth="1.5" strokeLinejoin="round" />

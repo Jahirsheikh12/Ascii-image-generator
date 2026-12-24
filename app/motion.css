@@ -1,0 +1,305 @@
+/*
+ * Fanfold motion: everything moves like a line printer.
+ * Each illustration rests on its finished picture and every keyframe starts and
+ * ends there, so nothing is hidden without JS or under reduced motion.
+ */
+
+@property --row {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --fold {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 26deg;
+}
+
+:root {
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hairline vector illustrations keep one stroke weight at every size */
+.vector * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ─── Hero entrance ─── */
+@keyframes line-rise {
+  from { transform: translateY(105%); }
+}
+@keyframes settle-up {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.line-mask {
+  display: block;
+  overflow: clip;
+  /* Room for descenders inside the mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-rise 0.7s var(--settle) calc(var(--i, 0) * 80ms) both;
+}
+.settle-up {
+  animation: settle-up 0.52s var(--settle) calc(350ms + var(--i, 0) * 60ms) both;
+}
+
+/* ─── The printer ─── */
+/* --rows and --print-duration come from the component; keyed parts restart together */
+@keyframes sheet-feed {
+  from { transform: translateY(100%); }
+}
+@keyframes sheet-jam {
+  0% { transform: translateY(100%); animation-timing-function: steps(9, end); }
+  60% { transform: translateY(26%); }
+  66% { transform: translateY(27%) rotate(0.8deg); }
+  72% { transform: translateY(25%) rotate(-1.6deg); }
+  78% { transform: translateY(27%) rotate(-0.6deg); }
+  84% { transform: translateY(25%) rotate(-2.8deg); }
+}
+@keyframes head-pass {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--travel)); }
+}
+@keyframes knob-turn {
+  to { transform: translateY(-8px); }
+}
+@keyframes row-count {
+  from { --row: 0; }
+}
+@keyframes show-while { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hide-while { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes crumple {
+  0%, 55% { transform: scaleY(0); }
+}
+
+.printer-window {
+  /* Clip at the slot only, so the sheet keeps its shadow */
+  clip-path: inset(-80px -80px 0 -80px);
+}
+.printer-sheet {
+  animation: sheet-feed var(--print-duration) steps(var(--rows), end) both;
+}
+.printer-sheet[data-jam] {
+  transform: translateY(26%) rotate(-2deg);
+  animation: sheet-jam 1.7s linear both;
+}
+.printer-crumple {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: crumple 1.7s var(--settle) both;
+}
+.printer-head {
+  animation: head-pass calc(var(--print-duration) / var(--rows)) linear var(--rows) alternate;
+}
+.printer-knob {
+  animation: knob-turn calc(var(--print-duration) / var(--rows)) linear var(--rows);
+}
+.printer-row {
+  --row: var(--rows);
+  counter-reset: row var(--row);
+  animation: row-count var(--print-duration) steps(var(--rows), end) both;
+}
+.printer-row::after {
+  content: counter(row, decimal-leading-zero);
+}
+.printer-busy {
+  opacity: 0;
+  animation: show-while var(--print-duration) both;
+}
+.printer-ready {
+  animation: hide-while var(--print-duration) both;
+}
+
+/* ─── Step illustrations: one 3 s beat each, in turn ─── */
+[data-inview] .beat {
+  animation: var(--beat) 3s calc(var(--step, 0) * 2.4s + 0.3s) both;
+}
+.beat-photo { --beat: photo-drop; }
+.beat-chars { --beat: chars-print; }
+.beat-ring { --beat: ring-pick; }
+.beat-finish-a { --beat: finish-a; clip-path: inset(0 0 100% 0); }
+.beat-finish-b { --beat: finish-b; clip-path: inset(0 0 100% 0); }
+.beat-finish-c { --beat: finish-c; }
+.beat-sheet {
+  --beat: sheet-tear;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(12px) rotate(-3deg);
+}
+.beat-label { --beat: label-roll; }
+
+@keyframes photo-drop {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  26% { transform: translateY(96px); }
+  27%, 62% { transform: translateY(-130px); animation-timing-function: var(--settle); }
+  100% { transform: translateY(0); }
+}
+@keyframes chars-print {
+  0%, 24% { clip-path: inset(0 0 0 0); }
+  25%, 28% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(12, end); }
+  62%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes ring-pick {
+  0%, 4% { transform: translateY(0); animation-timing-function: var(--settle); }
+  18%, 34% { transform: translateY(46px); animation-timing-function: var(--settle); }
+  48%, 66% { transform: translateY(92px); animation-timing-function: var(--settle); }
+  82%, 100% { transform: translateY(0); }
+}
+@keyframes finish-a {
+  0%, 12% { clip-path: inset(0 0 100% 0); animation-timing-function: steps(10, end); }
+  26%, 98% { clip-path: inset(0 0 0 0); }
+  99%, 100% { clip-path: inset(0 0 100% 0); }
+}
+@keyframes finish-b {
+  0%, 42% { clip-path: inset(0 0 100% 0); animation-timing-function: steps(10, end); }
+  56%, 98% { clip-path: inset(0 0 0 0); }
+  99%, 100% { clip-path: inset(0 0 100% 0); }
+}
+/* The top layer matches the bottom one, so it can leave unseen and print back */
+@keyframes finish-c {
+  0% { clip-path: inset(0 0 0 0); }
+  0.1%, 76% { clip-path: inset(0 0 100% 0); animation-timing-function: steps(10, end); }
+  90%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes sheet-tear {
+  0% { transform: translateY(12px) rotate(-3deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  18% { transform: translateY(124px) rotate(0); }
+  18.1% { transform: translateY(-112px) rotate(0); animation-timing-function: steps(10, end); }
+  48%, 56% { transform: translateY(0) rotate(0); animation-timing-function: var(--settle); }
+  70%, 100% { transform: translateY(12px) rotate(-3deg); }
+}
+@keyframes label-roll {
+  0%, 20% { transform: translateY(0); animation-timing-function: var(--settle); }
+  30%, 40% { transform: translateY(-26px); animation-timing-function: var(--settle); }
+  50%, 60% { transform: translateY(-52px); animation-timing-function: var(--settle); }
+  70%, 80% { transform: translateY(-78px); animation-timing-function: var(--settle); }
+  90%, 100% { transform: translateY(-104px); }
+}
+
+/* ─── Format illustrations ─── */
+[data-inview] .fmt {
+  animation: var(--fmt) 1.4s calc(var(--step, 0) * 180ms + var(--i, 0) * 35ms) var(--settle) both;
+}
+.fmt-pixel { --fmt: pixel-in; }
+.fmt-knob { --fmt: quality-knob; }
+.fmt-smooth { --fmt: quality-smooth; }
+.fmt-shrink { --fmt: shrink; transform-box: fill-box; transform-origin: center; transform: scale(0.6); }
+.fmt-draw { --fmt: curve-draw; stroke-dasharray: 1; }
+.fmt-handle { --fmt: handle-out; transform-box: fill-box; transform-origin: var(--origin, center); }
+
+@keyframes pixel-in {
+  0% { opacity: 1; }
+  1%, 30% { opacity: 0; }
+  31%, 100% { opacity: 1; }
+}
+@keyframes quality-knob {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(-44px); }
+}
+@keyframes quality-smooth {
+  0%, 100% { opacity: 1; }
+  30%, 60% { opacity: 0; }
+}
+@keyframes shrink {
+  0%, 100% { transform: scale(0.6); }
+  35% { transform: scale(1); }
+}
+@keyframes curve-draw {
+  0% { stroke-dashoffset: 0; }
+  1% { stroke-dashoffset: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes handle-out {
+  0% { transform: scale(1); }
+  1%, 30% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* ─── Closing sheet: real 3D fanfold paper, opened by the scroll itself ─── */
+.fold-stage {
+  perspective: 1500px;
+  perspective-origin: 30% 20%;
+}
+.fold-stage > .fold-panel {
+  transform: rotateX(8deg) rotateY(-20deg) rotateZ(2deg) rotateX(calc(var(--fold) * -1));
+}
+.fold-panel {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: top;
+}
+.fold-panel > .fold-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  transform: rotateX(calc(var(--fold) * 2));
+}
+.fold-panel > .fold-panel > .fold-panel {
+  transform: rotateX(calc(var(--fold) * -2));
+}
+.fold-panel > .fold-panel > .fold-panel > .fold-panel {
+  transform: rotateX(calc(var(--fold) * 2));
+}
+@keyframes unfold {
+  from { --fold: 82deg; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fold-stage {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 42%;
+    }
+  }
+}
+
+/* ─── Footer banner: printed left to right, one column at a time ─── */
+@keyframes print-across {
+  from { clip-path: inset(0 100% 0 0); }
+}
+[data-inview] .banner-in {
+  animation: print-across 1.3s steps(41, end) both;
+}
+
+/* ─── Micro-interactions ─── */
+.draw-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat right 100% / 0 1px;
+  transition: color 0.15s, background-size 0.24s var(--settle);
+}
+.draw-link:hover,
+.draw-link:focus-visible {
+  background-position: left 100%;
+  background-size: 100% 1px;
+}
+
+/* The wordmark's paper folds and springs back */
+@keyframes glyph-fold {
+  35% { transform: scaleY(0.62); }
+  70% { transform: scaleY(1.08); }
+}
+@media (hover: hover) {
+  a:hover > .glyph {
+    animation: glyph-fold 0.5s var(--settle);
+  }
+}
+
+/* A done state (check mark) pops into the icon's place */
+@keyframes icon-pop {
+  from { opacity: 0; transform: scale(0.5); }
+}
+.icon-pop {
+  animation: icon-pop 0.24s var(--settle);
+}
+
+/* Theme switch: the new page prints over the old one */
+@keyframes theme-print {
+  from { clip-path: inset(0 0 100% 0); }
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-print 0.55s steps(28, end) both;
+}

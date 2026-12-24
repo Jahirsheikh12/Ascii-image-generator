@@ -4,16 +4,23 @@ import { ArrowRightIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr"
 import { Button } from "@/components/ui/button"
 import { Wordmark } from "@/components/wordmark"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { FinishPicker, HeroPrinter } from "@/components/landing-demo"
+import { FinishPicker, FoldedSheet, HeroPrinter } from "@/components/landing-demo"
+import { InView } from "@/components/in-view"
+import {
+  DropScene,
+  ExportScene,
+  FormatIllustration,
+  StyleScene,
+} from "@/components/illustrations"
 import { banner } from "@/lib/banner"
 
 // One measure for every section, so everything shares a left edge
 const WRAP = "mx-auto w-full max-w-6xl px-5 sm:px-8"
 
 const STEPS = [
-  ["Drop", "Drop, paste or pick a photo. Or type, or start from one of eight templates."],
-  ["Style", "Choose a font and colors, then add a frame, glow, scan lines or a CRT curve."],
-  ["Export", "Download a PNG, JPEG, WebP or SVG, or copy a link that carries the whole piece."],
+  [DropScene, "Drop", "Drop, paste or pick a photo. Or type, or start from one of eight templates."],
+  [StyleScene, "Style", "Choose a font and colors, then add a frame, glow, scan lines or a CRT curve."],
+  [ExportScene, "Export", "Download a PNG, JPEG, WebP or SVG, or copy a link that carries the whole piece."],
 ] as const
 
 const FORMATS = [
@@ -60,7 +67,7 @@ export default function Home() {
               <a
                 key={href}
                 href={href}
-                className="hidden rounded-sm px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground md:block"
+                className="hidden draw-link mx-2 py-1 text-sm text-muted-foreground hover:text-foreground md:block"
               >
                 {label}
               </a>
@@ -89,19 +96,26 @@ export default function Home() {
           className={`${WRAP} scroll-mt-20 py-20 lg:py-28`}
         >
           <SectionTitle id="how-title">From photo to print in three steps.</SectionTitle>
-          <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8 lg:gap-12">
-            {STEPS.map(([title, body], i) => (
-              <li key={title} className="border-t border-foreground/80 pt-6">
-                <span className="font-mono text-xs text-form tabular">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-display text-xl">{title}</h3>
-                <p className="mt-2 max-w-[34ch] leading-relaxed text-muted-foreground">
-                  {body}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <InView className="mt-14">
+            <ol className="grid gap-14 sm:grid-cols-3 sm:gap-8 lg:gap-12">
+              {STEPS.map(([Scene, title, body], i) => (
+                <li
+                  key={title}
+                  data-replay
+                  className="border-t border-foreground/80 pt-6"
+                >
+                  <span className="font-mono text-xs text-form tabular">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <Scene className="mt-5" />
+                  <h3 className="mt-7 font-display text-xl">{title}</h3>
+                  <p className="mt-2 max-w-[34ch] leading-relaxed text-muted-foreground">
+                    {body}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </InView>
         </section>
         <Tear />
 
@@ -114,7 +128,7 @@ export default function Home() {
             <SectionTitle id="finishes-title">Try a finish.</SectionTitle>
             <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">
               The same print, drawn live by the engine that writes your
-              export. Pick a preset; the studio has the rest.
+              export. Pick a preset, then add columns for finer detail.
             </p>
           </FinishPicker>
         </section>
@@ -133,11 +147,16 @@ export default function Home() {
                 text, or share a link that carries the whole piece.
               </p>
             </div>
-            <div className="lg:col-span-7">
+            <InView className="lg:col-span-7">
               <ul className="grid grid-cols-2 border-t border-foreground/80 sm:grid-cols-4">
-                {FORMATS.map(([name, note]) => (
-                  <li key={name} className="border-b border-border/70 py-6 pr-4">
-                    <p className="font-display text-2xl">{name}</p>
+                {FORMATS.map(([name, note], i) => (
+                  <li
+                    key={name}
+                    data-replay
+                    className="border-b border-border/70 py-7 pr-4"
+                  >
+                    <FormatIllustration name={name} step={i} />
+                    <p className="mt-6 font-display text-2xl">{name}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{note}</p>
                   </li>
                 ))}
@@ -155,45 +174,55 @@ export default function Home() {
                   art in the part of the URL that is never sent to a server.
                 </span>
               </p>
-            </div>
+            </InView>
           </div>
         </section>
         <Tear />
 
-        <section aria-labelledby="close-title" className={`${WRAP} py-20 lg:py-28`}>
-          <div className="@container hidden max-w-3xl sm:block">
-            <pre
-              aria-hidden="true"
-              className="font-mono leading-[1.05] font-bold text-form/60 select-none"
-              style={{ fontSize: "min(calc(100cqi / 28.6), 22px)" }}
-            >
-              {banner("FANFOLD")}
-            </pre>
+        <section
+          aria-labelledby="close-title"
+          className={`${WRAP} overflow-x-clip py-20 lg:py-28`}
+        >
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2
+                id="close-title"
+                className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98]"
+              >
+                Feed it a photo.
+              </h2>
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<Link href="/studio" />}
+                className="mt-8"
+              >
+                Open the studio
+                <ArrowRightIcon className="nudge size-4" />
+              </Button>
+            </div>
+            <div className="lg:col-span-7">
+              <FoldedSheet />
+            </div>
           </div>
-          <h2
-            id="close-title"
-            className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] sm:mt-10"
-          >
-            Feed it a photo.
-          </h2>
-          <Button
-            size="lg"
-            nativeButton={false}
-            render={<Link href="/studio" />}
-            className="mt-8"
-          >
-            Open the studio
-            <ArrowRightIcon className="size-4" />
-          </Button>
         </section>
       </main>
 
       <footer className="shadow-[0_-1px_0_var(--border)]">
+        <InView className={`${WRAP} @container pt-12`}>
+          <pre
+            aria-hidden="true"
+            className="banner-in font-mono leading-[1.05] font-bold text-form/60 select-none"
+            style={{ fontSize: "calc((100cqw - 2.5rem) / 24.6)" }}
+          >
+            {banner("FANFOLD")}
+          </pre>
+        </InView>
         <div className={`${WRAP} flex items-center justify-between gap-4 py-8`}>
           <Wordmark />
           <Link
             href="/studio"
-            className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="draw-link py-1 text-sm text-muted-foreground hover:text-foreground"
           >
             Studio
           </Link>

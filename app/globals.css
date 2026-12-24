@@ -202,22 +202,14 @@ h1.font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Printing: rows reveal top to bottom as the carriage advances */
-@keyframes print-feed {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.print-in {
-  animation: print-feed var(--print-duration, 1.2s) steps(var(--print-rows, 24), end) both;
+/* Printed output: every character keeps its own cell */
+pre,
+.ascii-textarea {
+  font-variant-ligatures: none;
 }
 
 /* ASCII editor */
 .ascii-textarea {
-  font-variant-ligatures: none;
   tab-size: 4;
   white-space: pre;
   overflow-wrap: normal;
@@ -247,9 +239,7 @@ h1.font-display {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
-  }
-  .print-in {
-    animation: none;
   }
 }

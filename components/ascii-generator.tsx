@@ -31,6 +31,7 @@ import {
   ArrowsOutSimpleIcon,
   ArrowsInSimpleIcon,
   CaretDownIcon,
+  CheckIcon,
   SquaresFourIcon,
 } from "@phosphor-icons/react"
 
@@ -38,6 +39,8 @@ import { cn } from "@/lib/utils"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Wordmark } from "@/components/wordmark"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { BlankSheet, DropScene } from "@/components/illustrations"
+import { InView } from "@/components/in-view"
 import {
   ColorRow,
   PresetSwatches,
@@ -93,7 +96,7 @@ import {
   PIXEL_DENSITY_OPTIONS,
   EXPORT_FORMATS,
 } from "@/lib/ascii-data"
-import { renderAsciiToCanvas, generateSVG } from "@/lib/render-ascii"
+import { generateSVG, printReveal, renderAsciiToCanvas } from "@/lib/render-ascii"
 import {
   type ImageAsciiOptions,
   CHARSETS,
@@ -129,6 +132,9 @@ const subscribeCompact = (onChange: () => void) => {
   return () => mql.removeEventListener("change", onChange)
 }
 
+// Settings that appear under a switch slide in from it
+const REVEAL = "space-y-4 animate-in fade-in-0 slide-in-from-top-1 duration-200"
+
 // New sessions start on Fanfold paper; shared links still merge over DEFAULT_SETTINGS keys
 const freshSettings = (): GeneratorSettings => ({
   ...DEFAULT_SETTINGS,
@@ -159,6 +165,8 @@ export default function AsciiGenerator() {
   const [imageOpts, setImageOpts] =
     useState<ImageAsciiOptions>(DEFAULT_IMAGE_OPTIONS)
   const [dragging, setDragging] = useState(false)
+  // Which action just succeeded; its button shows a check for a moment
+  const [done, setDone] = useState<DoneAction | null>(null)
   const [mobileView, setMobileView] = useState<
     "editor" | "preview" | "settings"
   >("editor")
@@ -169,6 +177,10 @@ export default function AsciiGenerator() {
   const templatesRef = useRef<HTMLDetailsElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const renderTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const doneTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Set when whole new art arrives, so the next render prints in row by row.
+  // Typing and slider changes redraw in place.
+  const printNext = useRef(true)
 
   // --- Hooks ---
   const isMobile = useIsMobile()
@@ -190,6 +202,12 @@ export default function AsciiGenerator() {
   const gutterRef = useRef<HTMLDivElement>(null)
   const mod =
     mounted && /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "⌘" : "Ctrl"
+
+  const confirm = useCallback((action: DoneAction) => {
+    if (doneTimeout.current) clearTimeout(doneTimeout.current)
+    setDone(action)
+    doneTimeout.current = setTimeout(() => setDone(null), 1600)
+  }, [])
 
   // --- Settings updater ---
   const updateSetting = useCallback(
@@ -268,6 +286,10 @@ export default function AsciiGenerator() {
           charColors
         )
         setPreviewDims(dims)
+        if (printNext.current) {
+          printNext.current = false
+          printReveal(canvasRef.current)
+        }
       }
     }, 60)
     return () => {
@@ -311,6 +333,7 @@ export default function AsciiGenerator() {
           if (!blob) return toast.error("Export failed")
           downloadBlob(blob, `ascii-art.${extMap[fmt]}`)
           toast.success("Image exported!")
+          confirm("export")
         },
         mimeMap[fmt],
         quality
@@ -318,7 +341,8 @@ export default function AsciiGenerator() {
       return
     }
     toast.success("Image exported!")
-  }, [asciiText, charColors, settings])
+    confirm("export")
+  }, [asciiText, charColors, settings, confirm])
 
   // --- Copy image ---
   const copyImage = useCallback(async () => {
@@ -332,18 +356,22 @@ export default function AsciiGenerator() {
           new ClipboardItem({ "image/png": blob }),
         ])
         toast.success("Image copied to clipboard!")
+        confirm("image")
       }
     } catch {
       toast.error("Failed to copy image")
     }
-  }, [])
+  }, [confirm])
 
   const copyText = useCallback(() => {
     navigator.clipboard.writeText(asciiText).then(
-      () => toast.success("ASCII art copied!"),
+      () => {
+        toast.success("ASCII art copied!")
+        confirm("text")
+      },
       () => toast.error("Failed to copy text")
     )
-  }, [asciiText])
+  }, [asciiText, confirm])
 
   // --- Import file (image → converted, text → loaded as-is) ---
   const importFile = useCallback(
@@ -353,6 +381,7 @@ export default function AsciiGenerator() {
           const { canvas, thumb } = await loadImageFile(file)
           setUndoStack((prev) => [...prev.slice(-50), asciiText])
           setRedoStack([])
+          printNext.current = true
           setImageSource({ canvas, thumb, name: file.name || "Pasted image" })
           toast.success("Image converted to ASCII!")
           if (isMobile) setMobileView("preview")
@@ -364,6 +393,7 @@ export default function AsciiGenerator() {
         file.type.startsWith("text/") ||
         /\.(txt|asc)$/i.test(file.name)
       ) {
+        printNext.current = true
         handleTextChange(await file.text())
         toast.success("File imported!")
       } else {
@@ -421,13 +451,16 @@ export default function AsciiGenerator() {
       )
       const url = `${window.location.origin}${window.location.pathname}#${encoded}`
       navigator.clipboard.writeText(url).then(
-        () => toast.success("Share link copied!"),
+        () => {
+          toast.success("Share link copied!")
+          confirm("share")
+        },
         () => toast.error("Failed to copy share link")
       )
     } catch {
       toast.error("Failed to generate share link")
     }
-  }, [asciiText, settings])
+  }, [asciiText, settings, confirm])
 
   // --- Load from URL hash ---
   useEffect(() => {
@@ -595,7 +628,7 @@ export default function AsciiGenerator() {
         className="group flex w-full items-center gap-3.5 rounded-[8px] border border-dashed border-input bg-background px-3.5 py-3.5 text-left transition-colors hover:border-primary hover:bg-secondary"
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-[6px] bg-secondary text-secondary-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-          <ImageIcon className="size-5" />
+          <ImageIcon className="size-5 transition-transform duration-300 ease-(--settle) group-hover:-translate-y-0.5" />
         </span>
         <span>
           <span className="block text-sm font-medium">Convert a photo</span>
@@ -635,13 +668,16 @@ export default function AsciiGenerator() {
             <button
               key={t.name}
               type="button"
-              onClick={() => handleTextChange(t.art)}
+              onClick={() => {
+                printNext.current = true
+                handleTextChange(t.art)
+              }}
               className={cn("group text-left", isMobile && "shrink-0")}
             >
-              <span className="grid h-12 w-full min-w-16 place-items-center overflow-hidden rounded-[8px] bg-background ring-1 ring-border transition-shadow group-hover:ring-primary">
+              <span className="grid h-12 w-full min-w-16 place-items-center overflow-hidden rounded-[8px] bg-background ring-1 ring-border transition-[box-shadow,scale] group-hover:ring-primary group-active:scale-[0.97]">
                 <pre
                   aria-hidden="true"
-                  className="font-mono text-[4px] leading-[1.1] text-foreground"
+                  className="font-mono text-[4px] leading-[1.1] text-foreground transition-transform duration-300 ease-(--settle) group-hover:scale-125"
                 >
                   {t.art}
                 </pre>
@@ -702,7 +738,7 @@ export default function AsciiGenerator() {
         </TooltipButton>
         <Separator orientation="vertical" className="mx-1.5 h-4" />
         <TooltipButton label="Copy text" onClick={copyText}>
-          <CopyIcon className="size-4" />
+          <DoneIcon done={done === "text"} icon={CopyIcon} />
         </TooltipButton>
         <TooltipButton
           label="Import an image or .txt file"
@@ -787,6 +823,7 @@ export default function AsciiGenerator() {
         {!asciiText.trim() && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center p-6">
             <div className="pointer-events-auto max-w-xs bg-background px-6 py-6 text-center shadow-[0_18px_28px_var(--shadow)] ring-1 ring-border">
+              <BlankSheet className="mx-auto mb-4 w-30" />
               <h3 className="font-display text-lg">Nothing to print yet</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Type something, start from a template or convert a photo.
@@ -927,7 +964,7 @@ export default function AsciiGenerator() {
                       onChange={(v) => updateSetting("useGradient", v)}
                     />
                     {settings.useGradient && (
-                      <>
+                      <div className={REVEAL}>
                         <ColorRow
                           label="Gradient start"
                           value={settings.gradientColor1}
@@ -947,7 +984,7 @@ export default function AsciiGenerator() {
                           max={360}
                           step={5}
                         />
-                      </>
+                      </div>
                     )}
                   </div>
                 </AccordionContent>
@@ -1007,7 +1044,7 @@ export default function AsciiGenerator() {
                       onChange={(v) => updateSetting("textShadowEnabled", v)}
                     />
                     {settings.textShadowEnabled && (
-                      <>
+                      <div className={REVEAL}>
                         <ColorRow
                           label="Shadow color"
                           value={settings.textShadowColor}
@@ -1037,7 +1074,7 @@ export default function AsciiGenerator() {
                           min={-10}
                           max={10}
                         />
-                      </>
+                      </div>
                     )}
                   </div>
                 </AccordionContent>
@@ -1060,7 +1097,7 @@ export default function AsciiGenerator() {
                       onChange={(v) => updateSetting("borderStyle", v)}
                     />
                     {settings.borderStyle !== "none" && (
-                      <>
+                      <div className={REVEAL}>
                         <SliderRow
                           label="Border width"
                           display={`${settings.borderWidth} px`}
@@ -1074,7 +1111,7 @@ export default function AsciiGenerator() {
                           value={settings.borderColor}
                           onChange={(v) => updateSetting("borderColor", v)}
                         />
-                      </>
+                      </div>
                     )}
                   </div>
                 </AccordionContent>
@@ -1118,15 +1155,15 @@ export default function AsciiGenerator() {
 
               <div className="space-y-2">
                 <Button size="lg" className="w-full" onClick={handleExport}>
-                  <DownloadSimpleIcon className="size-4" />
+                  <DoneIcon done={done === "export"} icon={DownloadSimpleIcon} />
                   Download {settings.exportFormat.toUpperCase()}
                 </Button>
                 <Button variant="outline" size="lg" className="w-full" onClick={copyImage}>
-                  <ClipboardIcon className="size-4" />
+                  <DoneIcon done={done === "image"} icon={ClipboardIcon} />
                   Copy image
                 </Button>
                 <Button variant="outline" size="lg" className="w-full" onClick={shareSettings}>
-                  <ShareNetworkIcon className="size-4" />
+                  <DoneIcon done={done === "share"} icon={ShareNetworkIcon} />
                   Copy share link
                 </Button>
               </div>
@@ -1211,7 +1248,7 @@ export default function AsciiGenerator() {
             </Button>
             <ThemeToggle />
             <Button size="sm" className="ml-1 gap-1.5 px-3" onClick={handleExport}>
-              <DownloadSimpleIcon className="size-4" />
+              <DoneIcon done={done === "export"} icon={DownloadSimpleIcon} />
               Export
               <span className="hidden font-mono text-[11px] opacity-75 sm:inline">
                 {settings.exportFormat.toUpperCase()}
@@ -1239,7 +1276,12 @@ export default function AsciiGenerator() {
             <ResizablePanelGroup orientation="horizontal" className="h-full">
               <ResizablePanel defaultSize={42} minSize={32}>
                 <div className="flex h-full flex-col">
-                  <div className="grid h-11 shrink-0 grid-cols-2 border-b border-border bg-card px-2">
+                  <div className="relative grid h-11 shrink-0 grid-cols-2 border-b border-border bg-card">
+                    <TabIndicator
+                      count={2}
+                      index={mobileView === "settings" ? 1 : 0}
+                      className="bottom-0"
+                    />
                     {(
                       [
                         ["editor", "Text", PencilSimpleIcon],
@@ -1259,7 +1301,7 @@ export default function AsciiGenerator() {
                           className={cn(
                             "relative flex items-center justify-center gap-2 text-sm font-medium transition-colors",
                             active
-                              ? "text-foreground after:absolute after:inset-x-6 after:bottom-0 after:h-0.5 after:bg-primary"
+                              ? "text-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           )}
                         >
@@ -1304,8 +1346,13 @@ export default function AsciiGenerator() {
         {isMobile ? (
           <nav
             aria-label="Studio panels"
-            className="grid shrink-0 grid-cols-3 border-t border-border bg-card pb-[env(safe-area-inset-bottom)]"
+            className="relative grid shrink-0 grid-cols-3 border-t border-border bg-card pb-[env(safe-area-inset-bottom)]"
           >
+            <TabIndicator
+              count={3}
+              index={mobileTabs.findIndex((t) => t.id === mobileView)}
+              className="top-0"
+            />
             {mobileTabs.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -1315,7 +1362,7 @@ export default function AsciiGenerator() {
                 className={cn(
                   "relative flex h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
                   mobileView === id
-                    ? "text-foreground after:absolute after:inset-x-6 after:top-0 after:h-0.5 after:bg-primary"
+                    ? "text-foreground"
                     : "text-muted-foreground"
                 )}
               >
@@ -1427,6 +1474,7 @@ export default function AsciiGenerator() {
                   <CommandItem
                     key={t.name}
                     onSelect={() => {
+                      printNext.current = true
                       handleTextChange(t.art)
                       setCommandOpen(false)
                     }}
@@ -1487,8 +1535,10 @@ export default function AsciiGenerator() {
               if (file) importFile(file)
             }}
           >
-            <div className="pointer-events-none w-full max-w-md bg-card px-6 py-12 text-center shadow-[0_24px_60px_-30px_var(--shadow)] ring-2 ring-primary">
-              <ImageIcon className="mx-auto mb-4 size-8 text-primary" />
+            <div className="pointer-events-none w-full max-w-md bg-card px-6 py-10 text-center shadow-[0_24px_60px_-30px_var(--shadow)] ring-2 ring-primary">
+              <InView className="mx-auto mb-6 w-56">
+                <DropScene />
+              </InView>
               <p className="font-display text-2xl">Release to print</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Photos convert to ASCII. Text files load as they are.
@@ -1502,6 +1552,41 @@ export default function AsciiGenerator() {
 }
 
 // ─── Sub-components ───
+
+type DoneAction = "export" | "image" | "text" | "share"
+
+/** An action's icon, swapped for a check right after it succeeds. */
+function DoneIcon({ done, icon: Icon }: { done: boolean; icon: React.ElementType }) {
+  return done ? (
+    <CheckIcon key="done" weight="bold" className="icon-pop size-4" />
+  ) : (
+    <Icon key="idle" className="icon-pop size-4" />
+  )
+}
+
+/** The bar under (or over) equal-width tabs; it slides to the active one. */
+function TabIndicator({
+  count,
+  index,
+  className,
+}: {
+  count: number
+  index: number
+  className?: string
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute left-0 z-10 h-0.5 px-6 transition-transform duration-300 ease-(--settle)",
+        className
+      )}
+      style={{ width: `${100 / count}%`, transform: `translateX(${index * 100}%)` }}
+    >
+      <span className="block h-full bg-primary" />
+    </span>
+  )
+}
 
 function TooltipButton({
   label,
