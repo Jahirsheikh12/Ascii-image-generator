@@ -74,7 +74,7 @@ export default function Home() {
             ))}
             <ThemeToggle />
             <Button
-              nativeButton={false}
+              nativeButton={false} role="link"
               render={<Link href="/studio" />}
               className="ml-1 text-sm"
             >
@@ -193,7 +193,7 @@ export default function Home() {
               </h2>
               <Button
                 size="lg"
-                nativeButton={false}
+                nativeButton={false} role="link"
                 render={<Link href="/studio" />}
                 className="mt-8"
               >

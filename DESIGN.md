@@ -285,7 +285,9 @@ The landing header is full-bleed and sticky, 64px tall on paper, with a 1px ruli
 ### The Printer (signature)
 `components/printer.tsx`. A front view of a line printer: knurled platen knobs, an ink-black output lip, a print head on a rail over a ten-column ruler, and a control panel with a status light, a row counter, the file name and a Reprint button. The sheet rises from behind the lip, so the first row of the picture comes out first. The print is set in mono at a size computed to fit any photo to the sheet by width or height, so the page never shifts. The sample prints at 48 columns on phones and 76 on desktop. The whole sheet is the button that opens the file picker; dragging a file shows "Release to print". A new photo tears the old sheet off and feeds the next. The same photo then prints in the finish picker and on the closing sheet.
 
-On the 404 page the same machine jams: the sheet sticks at an angle over crumpled folds and the light turns fault red.
+On the 404 page the same machine jams: the sheet sticks at an angle over crumpled folds and the light turns fault red. The error pages (`app/error.tsx`, `app/global-error.tsx`) use the same page with "ERR" on the sheet and a Try again button; both come from `JamPage`.
+
+The share image (`app/opengraph-image.png`, 1200 by 630) is a capture of the real hero: wordmark, headline, lead and the printer at rest.
 
 ### Folded Sheet
 The landing close: four hinged panels of fanfold paper in real CSS 3D, carrying the page's current picture. Scrolling opens it from flat (native `view()` timeline). Where that is unsupported, or under reduced motion, it stands open.

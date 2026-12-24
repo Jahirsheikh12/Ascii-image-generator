@@ -6,6 +6,8 @@ const GLYPHS: Record<string, string[]> = {
   O: [" OOO ", "O   O", "O   O", "O   O", " OOO "],
   L: ["L    ", "L    ", "L    ", "L    ", "LLLLL"],
   D: ["DDDD ", "D   D", "D   D", "D   D", "DDDD "],
+  E: ["EEEEE", "E    ", "EEEE ", "E    ", "EEEEE"],
+  R: ["RRRR ", "R   R", "RRRR ", "R  R ", "R   R"],
   "4": ["4   4", "4   4", "44444", "    4", "    4"],
   "0": [" 000 ", "0  00", "0 0 0", "00  0", " 000 "],
 }

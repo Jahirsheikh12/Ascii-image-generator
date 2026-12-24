@@ -235,7 +235,7 @@ export function PresetSwatches({
         >
           <span
             className={cn(
-              "grid h-9 place-items-center rounded-[8px] font-mono text-xs font-bold ring-1 ring-border transition-[box-shadow,scale] duration-150 group-hover:ring-2 group-hover:ring-ring group-active:scale-95",
+              "grid h-9 place-items-center rounded-[8px] font-mono text-xs font-bold ring-1 ring-border ring-inset transition-[box-shadow,scale] duration-150 group-hover:ring-2 group-hover:ring-ring group-active:scale-95",
               isActive(t) && "ring-2 ring-primary"
             )}
             style={{
